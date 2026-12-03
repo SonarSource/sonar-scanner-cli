@@ -27,7 +27,7 @@
     <!-- following properties must be set in command-line : sonar.runtimeVersion and sonarRunner.version -->
 
     <maven.compiler.release>21</maven.compiler.release>
-    <orchestrator.version>6.4.4.4797</orchestrator.version>
+    <orchestrator.version>6.4.5.4956</orchestrator.version>
     <jetty.version>12.1.15</jetty.version>
   </properties>
 
