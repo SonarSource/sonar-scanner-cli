@@ -1,0 +1,62 @@
+# yamllint disable rule:line-length
+---
+# Opens a pull request that sets the version of the next development iteration
+# see https://github.com/SonarSource/ci-experience-lightkeeper/tree/master/github-actions/prepare-next-iteration
+name: Prepare Next Development Iteration
+run-name: Prepare next development iteration on ${{ github.ref_name }} (${{ inputs.increment }}${{ inputs.version && format(' {0}', inputs.version) || '' }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      increment:
+        description: Version component to increase, or "custom" to set the version below
+        type: choice
+        options:
+          - minor
+          - patch
+          - major
+          - custom
+        default: minor
+      version:
+        description: Only with "custom", the new version without -SNAPSHOT (e.g. 9.0)
+        type: string
+        required: false
+
+permissions: {}
+
+jobs:
+  prepare-next-iteration:
+    name: Prepare next development iteration
+    runs-on: github-ubuntu-latest-s
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write # Vault: the lightkeeper-ro and release-automation tokens
+    steps:
+      - name: Get the token to read ci-experience-lightkeeper
+        id: secrets
+        uses: SonarSource/vault-action-wrapper@v3
+        with:
+          secrets: development/github/token/{REPO_OWNER_NAME_DASH}-lightkeeper-ro token | LIGHTKEEPER_TOKEN;
+
+      - name: Checkout sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Checkout the action
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: SonarSource/ci-experience-lightkeeper
+          ref: master
+          path: .lightkeeper
+          token: ${{ fromJSON(steps.secrets.outputs.vault).LIGHTKEEPER_TOKEN }}
+          sparse-checkout: github-actions/prepare-next-iteration
+          persist-credentials: false
+
+      - name: Prepare next development iteration
+        uses: ./.lightkeeper/github-actions/prepare-next-iteration
+        with:
+          increment: ${{ inputs.increment }}
+          version: ${{ inputs.version }}
+          tool-versions: |
+            java temurin-21
+            maven 3.9
