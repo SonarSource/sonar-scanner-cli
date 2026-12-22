@@ -27,7 +27,7 @@ permissions: {}
 jobs:
   prepare-next-iteration:
     name: Prepare next development iteration
-    runs-on: github-ubuntu-latest-s
+    runs-on: sonar-xs
     permissions:
       contents: write
       pull-requests: write
