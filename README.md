@@ -7,7 +7,6 @@
 </p>
 
 [![Build](https://github.com/SonarSource/sonar-scanner-cli/actions/workflows/build.yml/badge.svg)](https://github.com/SonarSource/sonar-scanner-cli/actions/workflows/build.yml)
-[![Quality Gate Status](https://next.sonarqube.com/sonarqube/api/project_badges/measure?project=org.sonarsource.scanner.cli%3Asonar-scanner-cli&metric=alert_status)](https://next.sonarqube.com/sonarqube/dashboard?id=org.sonarsource.scanner.cli%3Asonar-scanner-cli)
 
 <!-- sonar-marketing:start -->
 <!-- Marketing maintains this section. For wording changes, consult the relevant Product Marketing Manager (PMM). Repository CODEOWNERS review accuracy and merge changes. -->
